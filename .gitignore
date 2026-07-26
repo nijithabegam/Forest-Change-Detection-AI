@@ -1,0 +1,53 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+ENV/
+
+# --- Environment variables / secrets ---
+.env
+.env.local
+*.json
+!package.json
+service-account-key.json
+gee-credentials.json
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+
+# --- Logs & temp files ---
+*.log
+*.tmp
+tmp/
+temp/
+
+# --- Generated reports (local testing artifacts) ---
+*.pdf
+!docs/**/*.pdf
+
+# --- Screenshots placeholder (keep folder, ignore content if desired) ---
+# screenshots/*
+# !screenshots/.gitkeep

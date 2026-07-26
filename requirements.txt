@@ -1,0 +1,37 @@
+# Forest Change Detection AI - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core app framework
+streamlit>=1.36.0
+
+# Google Earth Engine
+earthengine-api>=0.1.400
+
+# Mapping
+folium>=0.16.0
+streamlit-folium>=0.21.0
+
+# Interactive charting (dashboard visualizations)
+plotly>=5.22.0
+
+# Computer vision / image processing
+opencv-python-headless>=4.9.0.80
+
+# Data handling
+pandas>=2.2.0
+numpy>=1.26.0
+
+# Geocoding
+geopy>=2.4.1
+
+# Plotting
+matplotlib>=3.8.0
+
+# PDF report generation
+fpdf2>=2.7.9
+
+# Image generation (logo, thumbnails)
+Pillow>=10.3.0
+
+# Environment variable loading
+python-dotenv>=1.0.1
