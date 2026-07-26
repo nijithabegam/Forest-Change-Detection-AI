@@ -1,212 +1,149 @@
-<div align="center">
+<img width="1822" height="800" alt="dashboard" src="https://github.com/user-attachments/assets/55a6ec05-1606-4a3c-9597-645e745d785f" /># Forest Change Detection AI
 
-# 🌳 Forest Change Detection AI
+## About the Project
 
-**Satellite-powered deforestation & reforestation monitoring, anywhere on Earth.**
+Forest Change Detection AI is a web application that helps monitor changes in forest cover using satellite imagery. Users can search for any location, compare two different dates, and visualize changes in vegetation using the Normalized Difference Vegetation Index (NDVI).
 
-Detect forest gain and loss between any two dates using Sentinel-2 imagery
-processed through Google Earth Engine — with an interactive map, AI-generated
-insights, and downloadable PDF reports.
-
-*An original project inspired by the concepts behind Google's Earth AI initiative.*
-
-[![CI](https://github.com/<your-username>/Forest-Change-Detection-AI/actions/workflows/test.yml/badge.svg)](https://github.com/<your-username>/Forest-Change-Detection-AI/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
-[![Google Earth Engine](https://img.shields.io/badge/powered%20by-Google%20Earth%20Engine-34a853.svg)](https://earthengine.google.com/)
-
-</div>
+I developed this project after attending a Google Developer Groups session on Earth AI. The project helped me explore geospatial analysis, remote sensing, and Google Earth Engine while building a practical web application with Python.
 
 ---
 
-## 📖 Overview
+## Features
 
-Forest Change Detection AI lets you search for **any location on Earth**,
-choose a **before** and **after** date, and instantly visualize how forest
-cover has changed in that region using free, publicly available **Sentinel-2**
-satellite imagery. The app computes **NDVI (vegetation health index)** for
-both periods, classifies forest vs. non-forest, detects **gain and loss**
-zones, and generates a plain-language AI summary plus a professional PDF
-report — all from your browser.
+- Search any location worldwide
+- Compare satellite imagery between two dates
+- Detect forest gain and forest loss using NDVI
+- Interactive map visualization
+- AI-assisted analysis summary
+- Downloadable PDF report
+- Google Earth Engine integration
+- Responsive Streamlit interface
 
-## ✨ Features
+---
 
-| Feature | Description |
-|---|---|
-| 🔎 Location Search | Search any place name worldwide via geocoding |
-| 📅 Before / After Dates | Pick any two dates since Sentinel-2 launched (2015) |
-| 🛰️ Sentinel-2 Retrieval | Cloud-masked, median composites via Google Earth Engine |
-| 🌿 NDVI Computation | Vegetation index computed from NIR/Red bands |
-| 🌲 Forest Gain/Loss Detection | Threshold + delta-based change classification |
-| 🗺️ Interactive Map | Folium map with togglable layers, legend, fullscreen & measuring tools |
-| 📊 Statistics Dashboard | Area breakdowns, percentages, NDVI deltas |
-| 🧠 AI Summary | Auto-generated narrative, key findings & recommendations |
-| 📄 PDF Report | Multi-page report with charts, tables & methodology |
-| 🌙 Dark Mode | Toggle-able dark theme |
-| 📱 Mobile Friendly | Responsive layout for phones & tablets |
-| ⚠️ Error Handling | Friendly messages for bad locations, dates, or EE failures |
-| ⏳ Loading Animations | Progress bar with step-by-step status updates |
+## Tech Stack
 
-## 🖼️ Screenshots
+- Python
+- Streamlit
+- Google Earth Engine
+- Sentinel-2
+- Folium
+- Plotly
+- OpenCV
+- Matplotlib
+- FPDF
 
-> Place your own screenshots in the `screenshots/` folder and reference them here.
+---
 
-```
-screenshots/
-├── dashboard.png
-├── map-view.png
-└── pdf-report.png
-```
+# Screenshots
 
-## 🏗️ Architecture
+## Dashboard
 
-See [`docs/architecture.md`](docs/architecture.md) for full system, data-flow,
-and sequence diagrams (Mermaid).
+The dashboard allows users to search for a location, choose the comparison dates, and configure the analysis before running the application.
 
-```
-┌─────────────┐     ┌──────────────────┐     ┌────────────────────┐
-│  Streamlit  │────▶│  app.py Pipeline │────▶│  utils/*.py Modules │
-│     UI      │◀────│   Orchestrator   │◀────│  (EE, Map, AI, PDF) │
-└─────────────┘     └──────────────────┘     └──────────┬──────────┘
-                                                         │
-                                              ┌──────────▼──────────┐
-                                              │ Google Earth Engine │
-                                              │  (Sentinel-2 SR)    │
-                                              └─────────────────────┘
-```
+![Dashboard]
 
-## 📁 Project Structure
 
-```
+
+---
+
+## Interactive Map
+
+The application displays an interactive map showing the selected location together with satellite imagery and detected forest changes.
+
+![Interactive Map](screenshots/map.png)
+
+---
+
+## Analysis Results
+
+After processing the selected area, the application presents forest statistics, charts, and an automatically generated summary of the detected changes.
+
+![Analysis Results](screenshots/analysis.png)
+
+---
+
+## Project Structure
+
+```text
 Forest-Change-Detection-AI/
 │
-├── app.py                     # Main Streamlit application
-├── requirements.txt           # Python dependencies
-├── README.md                  # This file
-├── LICENSE                    # MIT License
-├── .gitignore
-├── .env.example                # Environment variable template
-│
+├── app.py
 ├── assets/
-│   ├── logo.png               # App logo
-│   └── styles.css             # Custom CSS (dark mode, responsive design)
-│
-├── utils/
-│   ├── __init__.py
-│   ├── ee_functions.py        # Earth Engine: imagery, NDVI, change detection
-│   ├── map_utils.py           # Folium interactive map builder
-│   ├── ai_summary.py          # AI-style narrative summary generator
-│   ├── report_generator.py    # FPDF2 PDF report builder
-│   └── helpers.py             # Geocoding, validation, formatting utilities
-│
-├── tests/
-│   └── test_helpers.py        # Unit tests for pure utility functions
-│
-├── screenshots/                # App screenshots for documentation
-│
 ├── docs/
-│   ├── architecture.md        # System architecture + Mermaid diagrams
-│   ├── installation.md        # Setup & Google Earth Engine auth guide
-│   └── deployment.md          # Streamlit Cloud deployment guide
-│
-└── .github/
-    └── workflows/
-        └── test.yml            # CI: lint + unit tests on every push/PR
+├── screenshots/
+├── tests/
+├── utils/
+├── requirements.txt
+└── README.md
 ```
 
-## 🚀 Quick Start
+---
+
+## Installation
+
+Clone the repository.
 
 ```bash
-# 1. Clone
-git clone https://github.com/<your-username>/Forest-Change-Detection-AI.git
+git clone https://github.com/nijithabegam/Forest-Change-Detection-AI.git
+```
+
+Move into the project directory.
+
+```bash
 cd Forest-Change-Detection-AI
+```
 
-# 2. Create virtual environment
-python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\Activate.ps1
+Install the required packages.
 
-# 3. Install dependencies
+```bash
 pip install -r requirements.txt
+```
 
-# 4. Authenticate Google Earth Engine (one-time)
+Authenticate Google Earth Engine (first-time setup only).
+
+```bash
 python -c "import ee; ee.Authenticate()"
+```
 
-# 5. Run the app
+Run the application.
+
+```bash
 streamlit run app.py
 ```
 
-Then open **http://localhost:8501** in your browser.
+Open your browser and visit:
 
-📘 For full setup details (including service-account auth for servers/CI),
-see [`docs/installation.md`](docs/installation.md).
-
-## ☁️ Deployment
-
-Ready-to-use guide for Streamlit Community Cloud, Docker, and other targets:
-see [`docs/deployment.md`](docs/deployment.md).
-
-```bash
-# Example: Docker
-docker build -t forest-change-detection-ai .
-docker run -p 8501:8501 --env-file .env forest-change-detection-ai
+```
+http://localhost:8501
 ```
 
-## 🧪 Running Tests
+---
 
-```bash
-pip install pytest pytest-cov
-pytest tests/ -v --cov=utils
-```
+## How It Works
 
-CI automatically lints and tests every push/PR via
-[`.github/workflows/test.yml`](.github/workflows/test.yml).
+1. Search for a location.
+2. Select a before and after date.
+3. The application retrieves Sentinel-2 imagery from Google Earth Engine.
+4. NDVI is calculated for both dates.
+5. Forest gain and loss are identified.
+6. Results are displayed through an interactive map, statistics, and a downloadable report.
 
-## 🧠 How It Works (Methodology)
+---
 
-1. **Geocoding** — the location query is resolved to coordinates via Nominatim/OpenStreetMap.
-2. **AOI Construction** — a square bounding box is built around the coordinates.
-3. **Imagery Retrieval** — Sentinel-2 Level-2A Surface Reflectance images are
-   queried for a configurable window around each date, filtered by cloud
-   cover, and masked using the `s2cloudless` probability collection.
-4. **Compositing** — a median composite is built per period to reduce noise
-   and residual cloud artifacts.
-5. **NDVI** — computed as `(NIR - Red) / (NIR + Red)` using Sentinel-2 bands
-   B8 and B4.
-6. **Forest Classification** — pixels are classified as forest/non-forest
-   using an NDVI threshold (default `0.4`).
-7. **Change Detection** — gain/loss are flagged where classification differs
-   between periods **and** the NDVI delta exceeds a noise-filtering threshold.
-8. **Statistics** — `ee.Reducer.sum()`/`mean()` over `ee.Image.pixelArea()`
-   compute real-world areas (m² → ha → km²) for each category.
-9. **AI Summary** — a deterministic narrative engine converts statistics into
-   plain-language findings and recommendations (extensible to a true LLM API).
-10. **PDF Report** — `fpdf2` + `matplotlib` render a professional, multi-page
-    report for download.
+## Future Improvements
 
-## ⚠️ Disclaimer
+Some features I would like to add in future versions include:
 
-This tool is intended for preliminary environmental monitoring and
-educational purposes. Always validate results against ground-truth data,
-higher-resolution imagery, or official government/NGO sources before making
-legal, regulatory, or policy decisions.
+- Time-series forest monitoring
+- Custom polygon selection
+- GeoTIFF export
+- User authentication
+- Additional satellite data sources
+- Enhanced analysis reports
 
-## 🤝 Contributing
+---
 
-Contributions are welcome! Please open an issue or pull request. Ensure new
-code includes type hints, docstrings, and (where applicable) unit tests in
-`tests/`.
+## License
 
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## 🔮 Future Improvements
-
-- Support for user-drawn custom polygon AOIs (instead of only square bounding boxes)
-- Time-series charting across many dates (not just two snapshots)
-- Integration with a real generative LLM API for richer AI summaries
-- Support for additional satellite sources (Landsat, PlanetScope) for longer historical baselines
-- Automated alerting (email/Slack webhook) when loss exceeds a configurable threshold
-- Export to GeoTIFF / Shapefile for GIS professionals
-- User accounts with saved analysis history
+This project is licensed under the MIT License.
