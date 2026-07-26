@@ -1,4 +1,4 @@
-<img width="1822" height="800" alt="dashboard" src="https://github.com/user-attachments/assets/55a6ec05-1606-4a3c-9597-645e745d785f" /># Forest Change Detection AI
+# Forest Change Detection AI
 
 ## About the Project
 
@@ -43,6 +43,8 @@ The dashboard allows users to search for a location, choose the comparison dates
 
 ![Dashboard]
 
+<img width="1822" height="800" alt="dashboard" src="https://github.com/user-attachments/assets/f6c68c4d-bbe1-4285-be32-8753426b66be" />
+
 
 
 ---
@@ -51,7 +53,9 @@ The dashboard allows users to search for a location, choose the comparison dates
 
 The application displays an interactive map showing the selected location together with satellite imagery and detected forest changes.
 
-![Interactive Map](screenshots/map.png)
+![Interactive Map]
+<img width="1432" height="780" alt="maps" src="https://github.com/user-attachments/assets/62916c7e-eadb-440a-8aac-5dc81b61827f" />
+
 
 ---
 
@@ -59,7 +63,9 @@ The application displays an interactive map showing the selected location togeth
 
 After processing the selected area, the application presents forest statistics, charts, and an automatically generated summary of the detected changes.
 
-![Analysis Results](screenshots/analysis.png)
+![Analysis Results]
+<img width="1352" height="777" alt="analysis" src="https://github.com/user-attachments/assets/28d479d4-f1ef-4396-a79c-fdcfe6f20344" />
+
 
 ---
 
